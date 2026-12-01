@@ -78,8 +78,21 @@ def build_subject(sub):
     open(out, 'w', encoding='utf-8').write(html)
     print(f"  ✔ {sub['out']} ({round(len(html.encode())/1024)} KB)")
 
+def bump_sw_version():
+    """يغيّر رقم نسخة sw.js تلقائياً حسب محتوى الصفحات، حتى يصل التحديث لأجهزة الطلاب."""
+    import hashlib, glob, re
+    h = hashlib.md5()
+    for fn in sorted(glob.glob(os.path.join(ROOT, 'site', '*.html'))):
+        h.update(open(fn, 'rb').read())
+    sw = os.path.join(ROOT, 'site', 'sw.js')
+    s = open(sw, encoding='utf-8').read()
+    s = re.sub(r"const VERSION = '[^']*';", f"const VERSION = 'tahsili-{h.hexdigest()[:8]}';", s)
+    open(sw, 'w', encoding='utf-8').write(s)
+
 if __name__ == '__main__':
     cfg = json.load(open(os.path.join(ROOT, 'config.json'), encoding='utf-8'))
     for sub in cfg['subjects']:
         print(sub['title'])
         build_subject(sub)
+    bump_sw_version()
+    print('✔ تم تحديث رقم النسخة في sw.js')

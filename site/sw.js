@@ -1,5 +1,5 @@
-// غيّر رقم النسخة عند رفع أي تعديل، حتى تتحدث أجهزة الطلاب
-const VERSION = 'tahsili-open-v1';
+// رقم النسخة يتغير تلقائياً عند تشغيل tools/build.py
+const VERSION = 'tahsili-1011cd51';
 // أضف هنا اسم صفحة كل مادة جديدة بدون .html (مثل './chemistry')
 const PAGES = ['./physics'];
 const FILES = ['./', ...PAGES, './manifest.json', './icon-192.png', './icon-512.png'];

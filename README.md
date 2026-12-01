@@ -29,7 +29,7 @@
 │   └── physics4.txt
 ├── tools/
 │   ├── build.py           يبني صفحات الموقع من ملفات الأسئلة
-│   ├── generate_physics.py يولّد بنك الفيزياء من جديد (اختياري)
+│   ├── generate_physics.py يولّد بنك الفيزياء من الصفر (لا تشغّله بعد تعديلات يدوية)
 │   └── template.html      قالب صفحة الاختبارات
 └── config.json            إعداد المواد والأقسام وعدد الاختبارات
 ```
@@ -92,8 +92,9 @@ q|سقط حجر من السكون، ما سرعته بعد 2 s ؟ (g = 9.8 m/s²
    python3 tools/build.py
    ```
 3. ستتحدث الصفحة `site/physics.html`. إن وجدت الأداة خطأ في أي سطر فستخبرك برقمه وسببه.
-4. افتح `site/sw.js` وغيّر رقم النسخة في السطر `const VERSION = 'tahsili-open-v1';` إلى `v2` ثم `v3` وهكذا مع كل تحديث، حتى يصل التحديث لأجهزة الطلاب.
-5. ارفع التعديلات إلى GitHub.
+4. ارفع التعديلات إلى GitHub.
+
+> **الأسهل:** لا حاجة لتشغيل Python إطلاقاً. عدّل ملف الأسئلة من المتصفح مباشرة (أيقونة القلم ✏️)، واحفظه، وسيبني GitHub الموقع وينشره تلقائياً خلال دقيقة، ويحدّث رقم النسخة لأجهزة الطلاب. انظر [دليل المساهمة](CONTRIBUTING.md).
 
 **ملاحظة:** عدد أسئلة كل قسم يجب ألا يقل عن (عدد الاختبارات × 25). يمكنك تغيير عدد الاختبارات من `config.json`.
 
@@ -121,16 +122,16 @@ q|سقط حجر من السكون، ما سرعته بعد 2 s ؟ (g = 9.8 m/s²
 - **الكود** (القالب وأدوات البناء): رخصة MIT. انظر ملف `LICENSE`.
 - **الأسئلة والرسوم:** رخصة [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ar). يمكنك استخدامها وتعديلها ومشاركتها بشرط ذكر المصدر.
 
-نرحب بإضافة أسئلة جديدة أو تصحيح الأخطاء عبر **Pull Request** أو **Issues**. عند المساهمة، اكتب الأسئلة بصياغتك الخاصة، ولا تنسخ من كتب أو بنوك أسئلة محفوظة الحقوق.
+نرحب بإضافة أسئلة جديدة أو تصحيح الأخطاء عبر **Pull Request** أو **Issues**؛ التفاصيل في [دليل المساهمة](CONTRIBUTING.md). عند المساهمة، اكتب الأسئلة بصياغتك الخاصة، ولا تنسخ من كتب أو بنوك أسئلة محفوظة الحقوق.
 
 ---
 
-## ملحق: ملف النشر التلقائي على GitHub Pages
+## ملحق: ملف النشر التلقائي
 
-انسخ ما يلي إلى الملف `.github/workflows/pages.yml`:
+إن لم يظهر مجلد `.github` بعد رفع الملفات، أنشئ الملف `.github/workflows/pages.yml` والصق فيه:
 
 ```yaml
-name: Deploy site
+name: Build and deploy site
 on:
   push:
     branches: [main]
@@ -139,6 +140,9 @@ permissions:
   contents: read
   pages: write
   id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -146,6 +150,11 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build pages from questions
+        run: python3 tools/build.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
