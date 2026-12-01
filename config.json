@@ -30,6 +30,37 @@
           "tests": 10
         }
       ]
+    },
+    {
+      "key": "chemistry",
+      "title": "اختبارات الكيمياء – التحصيلي",
+      "out": "site/chemistry.html",
+      "sections": [
+        {
+          "id": "c1",
+          "name": "كيمياء 1",
+          "file": "questions/chemistry1.txt",
+          "tests": 10
+        },
+        {
+          "id": "c2",
+          "name": "كيمياء 2",
+          "file": "questions/chemistry2.txt",
+          "tests": 10
+        },
+        {
+          "id": "c3",
+          "name": "كيمياء 3",
+          "file": "questions/chemistry3.txt",
+          "tests": 10
+        },
+        {
+          "id": "c4",
+          "name": "كيمياء 4",
+          "file": "questions/chemistry4.txt",
+          "tests": 10
+        }
+      ]
     }
   ]
 }
