@@ -47,4 +47,4 @@
 2. راجع التعديل من تبويب **Files changed**، وتأكد من صحة الإجابة وأصالة الصياغة.
 3. إذا كانت علامة الفحص ✔ خضراء، اضغط **Merge pull request** ثم **Confirm merge**.
 
-> تنبيه: لا تشغّل `tools/generate_physics.py` أو `tools/generate_chemistry.py` بعد قبول مساهمات المعلمين؛ فهو يعيد توليد ملفات الأسئلة من الصفر ويحذف الإضافات اليدوية.
+> تنبيه: لا تشغّل `tools/generate_physics.py` أو `tools/generate_chemistry.py` أو `tools/generate_math.py` بعد قبول مساهمات المعلمين؛ فهو يعيد توليد ملفات الأسئلة من الصفر ويحذف الإضافات اليدوية.

@@ -45,7 +45,8 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(40,30,120,.1
 // لإضافة مادة: أضف سطراً هنا، وأضف صفحتها في config.json و sw.js
 const SUBJECTS = [
   {key:'physics', name:'الفيزياء', file:'physics', icon:'🧲', color:'#4b7bec', ready:true},
-  {key:'chemistry', name:'الكيمياء', file:'chemistry', icon:'⚗️', color:'#8854d0', ready:true}
+  {key:'chemistry', name:'الكيمياء', file:'chemistry', icon:'⚗️', color:'#8854d0', ready:true},
+  {key:'math', name:'الرياضيات', file:'math', icon:'📐', color:'#fa8231', ready:true}
 ];
 // Cloudflare يقبل الروابط بدون .html ، أما GitHub Pages والفتح من الجهاز فيحتاجان .html
 const EXT = (location.hostname.endsWith('github.io') || location.protocol === 'file:') ? '.html' : '';

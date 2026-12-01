@@ -61,6 +61,31 @@
           "tests": 10
         }
       ]
+    },
+    {
+      "key": "math",
+      "title": "اختبارات الرياضيات – التحصيلي",
+      "out": "site/math.html",
+      "sections": [
+        {
+          "id": "m1",
+          "name": "رياضيات 1",
+          "file": "questions/math1.txt",
+          "tests": 10
+        },
+        {
+          "id": "m2",
+          "name": "رياضيات 2",
+          "file": "questions/math2.txt",
+          "tests": 10
+        },
+        {
+          "id": "m3",
+          "name": "رياضيات 3",
+          "file": "questions/math3.txt",
+          "tests": 10
+        }
+      ]
     }
   ]
 }

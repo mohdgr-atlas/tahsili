@@ -1,7 +1,7 @@
 // رقم النسخة يتغير تلقائياً عند تشغيل tools/build.py
-const VERSION = 'tahsili-7981763a';
+const VERSION = 'tahsili-a139e404';
 // أضف هنا اسم صفحة كل مادة جديدة بدون .html (مثل './chemistry')
-const PAGES = ['./physics', './chemistry'];
+const PAGES = ['./physics', './chemistry', './math'];
 const FILES = ['./', ...PAGES, './manifest.json', './icon-192.png', './icon-512.png'];
 
 // Cloudflare يحوّل الروابط (مثل chemistry.html إلى chemistry)؛ نزيل علامة التحويل قبل الحفظ والعرض
