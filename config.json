@@ -1,0 +1,13 @@
+{
+  "subjects": [
+    {
+      "key": "physics",
+      "title": "اختبارات الفيزياء – التحصيلي",
+      "out": "site/physics.html",
+      "sections": [
+        { "id": "p1", "name": "فيزياء 1", "file": "questions/physics1.txt", "tests": 10 },
+        { "id": "p2", "name": "فيزياء 2", "file": "questions/physics2.txt", "tests": 10 }
+      ]
+    }
+  ]
+}

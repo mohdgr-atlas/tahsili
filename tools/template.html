@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4b3fb5">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#f4f6fb; --card:#fff; --ink:#1d2433; --muted:#6b7385; --line:#e3e7f0;
+  --brand:#4b3fb5; --brand2:#6c5ce7; --brand-soft:#eeebff;
+  --ok:#1f9d55; --ok-soft:#e5f6ec; --bad:#d64545; --bad-soft:#fdecec; --warn:#e08a00; --warn-soft:#fff4e0;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+.top{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:14px 18px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(40,30,120,.25)}
+.top .row{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.top h1{font-size:1.15rem;margin:0;flex:1;font-weight:700}
+.top .back{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;padding:6px 14px}
+.top .back:hover{background:rgba(255,255,255,.3)}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+.crumb{color:var(--muted);font-size:.9rem;margin-bottom:10px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:0 1px 3px rgba(20,30,60,.04)}
+.sec{cursor:pointer;transition:transform .12s, box-shadow .12s;position:relative;overflow:hidden}
+.sec:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(40,30,120,.12)}
+.sec .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;font-weight:800;color:#fff;margin-bottom:8px}
+.sec h2{margin:0 0 2px;font-size:1.2rem}
+.sec .sub{color:var(--muted);font-size:.88rem;min-height:2.6em}
+.bar{height:8px;background:#e9ecf4;border-radius:99px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:6px}
+.c1 .ico{background:#4b7bec}.c2 .ico{background:#20bf6b}.c3 .ico{background:#fa8231}.c4 .ico{background:#8854d0}.rv .ico{background:#eb3b5a}
+.test{display:flex;flex-direction:column;gap:6px}
+.test h3{margin:0;font-size:1.05rem}
+.test .lessons{font-size:.82rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.78rem;padding:2px 10px;border-radius:99px;font-weight:600}
+.pill.new{background:#eef0f5;color:#5b6375}.pill.prog{background:var(--warn-soft);color:var(--warn)}.pill.done{background:var(--ok-soft);color:var(--ok)}
+.btn{border:0;border-radius:10px;padding:9px 16px;font-weight:600;background:var(--brand);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--brand-soft);color:var(--brand)}
+.btn.light{background:#eef0f5;color:#2d3445}
+.btn.red{background:var(--bad-soft);color:var(--bad)}
+.btn.sm{padding:6px 12px;font-size:.88rem}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+/* quiz */
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.qhead .title{font-weight:700;flex:1}
+.score-live{font-size:.9rem;color:var(--muted)}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.pal button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:.85rem;font-weight:700;color:#4a5165}
+.pal button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.pal button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.pal button.cur{outline:3px solid var(--brand2);outline-offset:1px}
+.pal button.flag{box-shadow:inset 0 -4px 0 #f7b731}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.qnum{font-weight:800;color:var(--brand)}
+.ltag{font-size:.78rem;background:var(--brand-soft);color:var(--brand);padding:2px 10px;border-radius:99px}
+.qtext{font-size:1.12rem;font-weight:600;margin:6px 0 12px;white-space:pre-wrap}
+.qsvg svg{display:block;margin:auto;background:#fff}
+.qimg{text-align:center;margin:6px 0 14px}
+.qimg img{max-width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+.qimg .hint{font-size:.8rem;color:var(--muted)}
+.opts{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media (max-width:640px){.opts{grid-template-columns:1fr}.qtext{font-size:1.04rem}}
+.opt{display:flex;align-items:center;gap:10px;text-align:right;background:#fff;border:2px solid var(--line);border-radius:12px;padding:11px 12px;font-size:1rem;color:var(--ink);transition:border-color .12s, background .12s}
+.opt:hover:not([disabled]){border-color:var(--brand2);background:#faf9ff}
+.opt .L{flex:0 0 30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#eef0f5;font-weight:800;color:#4a5165}
+.opt[disabled]{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}.opt.ok .L{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}.opt.bad .L{background:var(--bad);color:#fff}
+.opt.dim{opacity:.6}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px}
+.fb.ok{background:var(--ok-soft);border:1px solid #bfe8cf}
+.fb.bad{background:var(--bad-soft);border:1px solid #f5c2c2}
+.fb h4{margin:0 0 4px;font-size:1rem}
+.fb .sol{background:#fff;border-radius:10px;padding:10px 12px;margin-top:8px;border:1px dashed #d9dce6}
+.fb .sol b{color:var(--brand)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.flagbtn{border:1px solid #f1c96b;background:#fffaf0;color:#a26a00;border-radius:10px;padding:7px 12px;font-weight:600;font-size:.9rem}
+.flagbtn.on{background:#f7b731;color:#fff;border-color:#f7b731}
+.res{text-align:center}
+.res .big{font-size:3rem;font-weight:800;color:var(--brand);margin:4px 0}
+.ring{width:150px;height:150px;border-radius:50%;margin:8px auto;display:grid;place-items:center}
+.ring>div{width:118px;height:118px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.8rem;font-weight:800}
+.wlist{text-align:right;margin-top:14px}
+.witem{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.witem .q{font-weight:600}
+.witem .a{font-size:.9rem;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar .sp{flex:1}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#232a3b;color:#fff;padding:10px 18px;border-radius:12px;font-size:.92rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.show{opacity:.95}
+.timer{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--brand-soft);color:var(--brand);padding:5px 12px;border-radius:10px;font-size:1rem}
+.timer.warn{background:var(--warn-soft);color:var(--warn)}
+.timer.low{background:var(--bad-soft);color:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.startbox{max-width:520px;margin:20px auto;text-align:center}
+.startbox .opts2{display:grid;gap:12px;margin-top:14px}
+.choice{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px;text-align:right;display:flex;gap:12px;align-items:center}
+.choice:hover{border-color:var(--brand2);background:#faf9ff}
+.choice .em{font-size:1.8rem}
+.choice b{display:block;font-size:1.05rem}
+.choice span{color:var(--muted);font-size:.88rem}
+.foot{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stat .card{flex:1;min-width:140px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--brand)}
+.stat span{font-size:.82rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="top"><div class="row"><button class="back" id="backBtn" style="display:none">→ رجوع</button><h1 id="topTitle">__TITLE__</h1><a class="back" id="homeLink" href="./" style="text-decoration:none">🏠 المواد</a></div></div>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+function qt(s){return esc(s).replace(/\(([A-Za-z][^()\u0600-\u06FF]*)\)/g,'\u2066($1)\u2069');}
+function ob(o){return /[\u0621-\u064A]/.test(o)?esc(o):'<span dir="ltr" style="unicode-bidi:isolate">'+esc(o)+'</span>';}
+
+const DATA = __DATA__;
+const IMG = __IMG__;
+const LET = ['أ','ب','ج','د'];
+const TEST_MIN = 25;
+const KEY = 'tahsili___SUBJ__';
+const SUBJ_TITLE = '__TITLE__';
+let mem = {tests:{}, review:[]};
+function load(){ try{ const s=localStorage.getItem(KEY); if(s){ const o=JSON.parse(s); mem={tests:o.tests||{},review:o.review||[]}; } }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(mem));
+  let tot=0,done=0,ans=0,cor=0; DATA.sections.forEach(s=>s.tests.forEach((t,i)=>{ tot++; const st=mem.tests[s.id+'-'+i]; if(!st) return; if(st.done) done++; for(const k in st.ans){ ans++; if(st.ans[k]===t.qs[k].a) cor++; } }));
+  localStorage.setItem(KEY+'_sum', JSON.stringify({tot,done,ans,cor,rev:mem.review.length})); }catch(e){} }
+load();
+
+const QBY = {}; DATA.sections.forEach(s=>s.tests.forEach(t=>t.qs.forEach(q=>QBY[q.id]=q)));
+const SECBY = {}; DATA.sections.forEach(s=>SECBY[s.id]=s);
+const app = document.getElementById('app');
+const backBtn = document.getElementById('backBtn');
+const topTitle = document.getElementById('topTitle');
+let backFn = null;
+backBtn.onclick = ()=>{ if(backFn) backFn(); };
+function setTop(title, back){ topTitle.textContent=title; backFn=back||null; backBtn.style.display=back?'':'none'; window.scrollTo(0,0); }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1800); }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function tstate(tid){ return mem.tests[tid] || (mem.tests[tid]={ans:{},cur:0,done:false}); }
+function expired(st){ return st && st.endAt && !st.done && Date.now()>=st.endAt; }
+function expireCheck(tid){ const st=mem.tests[tid]; if(expired(st)){ st.done=true; st.timeUp=true; save(); } }
+function fmt(ms){ ms=Math.max(0,ms); const t=Math.ceil(ms/1000), m=Math.floor(t/60), x=t%60; return String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'); }
+function tstats(tid,n){ expireCheck(tid); const st=mem.tests[tid]; if(!st) return {answered:0,correct:0,done:false}; let a=0,c=0; const t=findTest(tid); for(const k in st.ans){ a++; if(st.ans[k]===t.qs[k].a) c++; } return {answered:a,correct:c,done:st.done}; }
+function findTest(tid){ const [sid,ti]=tid.split('-'); return SECBY[sid].tests[+ti]; }
+function inReview(id){ return mem.review.includes(id); }
+function toggleReview(id){ const i=mem.review.indexOf(id); if(i>=0){ mem.review.splice(i,1); toast('أُزيل السؤال من قسم المراجعة'); } else { mem.review.push(id); toast('أُرسل السؤال إلى قسم المراجعة 📌'); } save(); }
+
+/* ---------- HOME ---------- */
+function home(){
+  setTop(SUBJ_TITLE);
+  let tot=0,done=0,cor=0,ans=0;
+  DATA.sections.forEach(s=>s.tests.forEach((t,i)=>{ const st=tstats(s.id+'-'+i); tot++; if(st.done) done++; cor+=st.correct; ans+=st.answered; }));
+  let h=`<div class="stat">
+    <div class="card"><b>${done} من ${tot}</b><span>اختبارات مكتملة</span></div>
+    <div class="card"><b>${ans}</b><span>سؤالاً تمت الإجابة عنه</span></div>
+    <div class="card"><b>${ans?Math.round(cor/ans*100):0}%</b><span>نسبة الإجابات الصحيحة</span></div>
+    <div class="card"><b>${mem.review.length}</b><span>سؤالاً في المراجعة</span></div></div><div class="grid">`;
+  DATA.sections.forEach((s,k)=>{
+    let d=0,a=0,c=0; s.tests.forEach((t,i)=>{const st=tstats(s.id+'-'+i); if(st.done)d++; a+=st.answered; c+=st.correct;});
+    const pct = Math.round(a/(s.tests.length*25)*100);
+    h+=`<div class="card sec ${s.id}" onclick="section('${s.id}')"><div class="ico">${k+1}</div><h2>${esc(s.name)}</h2>
+      <div class="sub">${esc(s.lessons.join('، '))}</div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="meta"><span>${d} من ${s.tests.length} اختبارات مكتملة</span><span>${a?Math.round(c/a*100)+'% صحيحة':''}</span></div></div>`;
+  });
+  h+=`<div class="card sec rv" onclick="review()"><div class="ico">★</div><h2>المراجعة</h2>
+     <div class="sub">الأسئلة التي أرسلتها للمراجعة من جميع الأقسام، لتتدرب عليها مرة أخرى.</div>
+     <div class="bar"><i style="width:${Math.min(100,mem.review.length*4)}%;background:#eb3b5a"></i></div>
+     <div class="meta"><span>${mem.review.length} سؤالاً</span><span></span></div></div></div>
+     <div class="foot">يُحفظ تقدّمك تلقائياً على هذا الجهاز وهذا المتصفح. <button class="btn light sm" onclick="resetAll()">مسح كل التقدّم</button></div>`;
+  app.innerHTML=h;
+}
+function resetAll(){ if(confirm('هل تريد مسح جميع النتائج وقائمة المراجعة؟ لا يمكن التراجع.')){ mem={tests:{},review:[]}; save(); home(); } }
+
+/* ---------- SECTION ---------- */
+function section(sid){
+  const s=SECBY[sid];
+  setTop(s.name, home);
+  let h=`<div class="grid">`;
+  s.tests.forEach((t,i)=>{
+    const tid=sid+'-'+i, st=tstats(tid);
+    const tm = mem.tests[tid]&&mem.tests[tid].endAt;
+    let pill = st.done?`<span class="pill done">مكتمل: ${st.correct} من 25</span>`: st.answered?`<span class="pill prog">قيد الحل: ${st.answered} من 25</span>`:`<span class="pill new">لم يبدأ</span>`;
+    if(tm) pill += ` <span class="pill new">⏱ مؤقت</span>`;
+    h+=`<div class="card test"><div style="display:flex;justify-content:space-between;align-items:center"><h3>الاختبار ${i+1}</h3>${pill}</div>
+      <div class="lessons">${esc(t.lessons.join('، '))}</div>
+      <div class="bar"><i style="width:${st.answered/25*100}%"></i></div>
+      <div class="btns">${st.done?`<button class="btn sm" onclick="openTest('${tid}',0,true)">مراجعة الإجابات</button><button class="btn ghost sm" onclick="retake('${tid}')">إعادة الاختبار</button>`
+        : `<button class="btn sm" onclick="${st.answered||tm?`openTest('${tid}')`:`startPrompt('${tid}')`}">${st.answered||tm?'أكمل':'ابدأ'}</button>${st.answered?`<button class="btn light sm" onclick="retake('${tid}')">ابدأ من جديد</button>`:''}`}</div></div>`;
+  });
+  app.innerHTML=h+'</div>';
+}
+function retake(tid){ if(!confirm('سيتم مسح إجاباتك في هذا الاختبار. متابعة؟')) return; mem.tests[tid]={ans:{},cur:0,done:false}; save(); startPrompt(tid); }
+function startPrompt(tid){
+  const sid=tid.split('-')[0], t=findTest(tid);
+  setTop(SECBY[sid].name+' – الاختبار '+(+tid.split('-')[1]+1), ()=>section(sid));
+  app.innerHTML=`<div class="card startbox"><h2 style="margin:0 0 4px">جاهز للاختبار؟</h2>
+    <div style="color:var(--muted)">25 سؤالاً · ${esc(t.lessons.join('، '))}</div>
+    <div class="opts2">
+      <button class="choice" onclick="beginTest('${tid}',true)"><span class="em">⏱️</span><div><b>مع مؤقت (${TEST_MIN} دقيقة)</b><span>يبدأ العد فوراً، وعند انتهاء الوقت ينتهي الاختبار تلقائياً وتُحسب الأسئلة غير المُجابة خاطئة. يستمر الوقت حتى لو أغلقت الصفحة.</span></div></button>
+      <button class="choice" onclick="beginTest('${tid}',false)"><span class="em">📖</span><div><b>بدون مؤقت</b><span>حل براحتك، ويمكنك التوقف والإكمال لاحقاً.</span></div></button>
+    </div></div>`;
+}
+function beginTest(tid,timed){ const st=tstate(tid); st.ans={}; st.cur=0; st.done=false; delete st.timeUp; if(timed) st.endAt=Date.now()+TEST_MIN*60000; else delete st.endAt; save(); openTest(tid); }
+
+/* ---------- QUIZ (tests & review) ---------- */
+let Q=null; // {mode:'test'|'review', tid, qs, ans, cur}
+function openTest(tid, at, reviewMode){
+  const t=findTest(tid), sid=tid.split('-')[0];
+  const wasExpired = expired(mem.tests[tid]); expireCheck(tid); const st=tstate(tid);
+  Q={mode:'test',tid,qs:t.qs,ans:st.ans,cur:(at!=null?at:st.cur)||0,title:SECBY[sid].name+' – الاختبار '+(+tid.split('-')[1]+1),back:()=>section(sid)};
+  if(!reviewMode && !st.done){ const f=t.qs.findIndex((q,i)=>st.ans[i]===undefined); if(at==null && f>=0) Q.cur=f; }
+  if(wasExpired){ toast('انتهى وقت الاختبار ⏱'); finish(true); return; }
+  renderQ();
+}
+function timerHTML(){
+  if(!Q || Q.mode!=='test') return '';
+  const st=mem.tests[Q.tid]; if(!st||!st.endAt) return '';
+  if(st.done) return st.timeUp?`<span class="timer low" style="animation:none">⏱ انتهى الوقت</span>`:`<span class="timer">⏱ اختبار بمؤقت</span>`;
+  const left=st.endAt-Date.now();
+  return `<span class="timer ${left<120000?'low':left<300000?'warn':''}" id="timer">⏱ <span id="tleft">${fmt(left)}</span></span>`;
+}
+setInterval(()=>{
+  const el=document.getElementById('tleft'); if(!el||!Q||Q.mode!=='test') return;
+  const st=mem.tests[Q.tid]; if(!st||!st.endAt||st.done) return;
+  const left=st.endAt-Date.now(); el.textContent=fmt(left);
+  const box=document.getElementById('timer'); box.className='timer '+(left<120000?'low':left<300000?'warn':'');
+  if(left<=0){ st.done=true; st.timeUp=true; save(); toast('انتهى وقت الاختبار ⏱'); finish(true); }
+},500);
+function renderQ(){
+  const q=Q.qs[Q.cur], a=Q.ans[Q.cur], answered=a!==undefined;
+  setTop(Q.title, Q.back);
+  let nA=0,nC=0; Q.qs.forEach((x,i)=>{ if(Q.ans[i]!==undefined){nA++; if(Q.ans[i]===x.a)nC++;} });
+  let pal=Q.qs.map((x,i)=>{ let c=''; if(Q.ans[i]!==undefined) c=Q.ans[i]===x.a?'ok':'bad'; if(i===Q.cur)c+=' cur'; if(inReview(x.id))c+=' flag'; return `<button class="${c}" onclick="go(${i})">${i+1}</button>`; }).join('');
+  let img = q.img && IMG[q.img] ? `<div class="qimg"><img src="${IMG[q.img]}" alt="شكل السؤال"><div class="hint">الشكل كما ورد في السؤال</div></div>`:'';
+  if(q.svg) img = `<div class="qimg qsvg">${q.svg}</div>`;
+  let opts = q.o.map((o,i)=>{ let c=''; if(answered){ if(i===q.a)c='ok'; else if(i===a)c='bad'; else c='dim'; } return `<button class="opt ${c}" ${answered?'disabled':''} onclick="pick(${i})"><span class="L">${LET[i]}</span><span>${ob(o)}</span></button>`; }).join('');
+  let fb='';
+  if(answered){
+    const ok=a===q.a; const flag=inReview(q.id);
+    fb = ok ? `<div class="fb ok"><h4>✔ إجابة صحيحة</h4><details><summary style="cursor:pointer;color:var(--muted)">عرض الشرح</summary><div class="sol">${esc(q.e)}</div></details>
+       <div class="btns"><button class="flagbtn ${flag?'on':''}" onclick="flagCur()">${flag?'📌 في المراجعة (اضغط للإزالة)':'📌 أرسل إلى المراجعة'}</button></div></div>`
+      : `<div class="fb bad"><h4>✘ إجابة خاطئة</h4><div>الإجابة الصحيحة: <b>(${LET[q.a]}) ${ob(q.o[q.a])}</b></div>
+        <div class="sol"><b>طريقة الحل:</b> ${esc(q.e)}</div>
+        <div class="btns"><button class="flagbtn ${flag?'on':''}" onclick="flagCur()">${flag?'📌 في المراجعة (اضغط للإزالة)':'📌 أرسل هذا السؤال إلى المراجعة'}</button></div></div>`;
+    if(Q.mode==='review' && ok) fb+=`<div class="btns" style="margin-top:8px"><button class="btn ghost sm" onclick="masterCur()">✔ أتقنته – احذفه من المراجعة</button></div>`;
+  } else {
+    fb = `<div class="btns" style="margin-top:12px"><button class="flagbtn ${inReview(q.id)?'on':''}" onclick="flagCur()">${inReview(q.id)?'📌 في المراجعة':'📌 أرسل إلى المراجعة'}</button></div>`;
+  }
+  const last=Q.cur===Q.qs.length-1;
+  app.innerHTML=`<div class="qhead"><div class="title">${esc(Q.title)}</div>${timerHTML()}<div class="score-live">أجبت ${nA} من ${Q.qs.length} · الصحيحة ${nC}</div></div>
+    <div class="bar"><i style="width:${nA/Q.qs.length*100}%"></i></div>
+    <div class="pal">${pal}</div>
+    <div class="qcard"><div class="qtop"><span class="qnum">السؤال ${Q.cur+1}</span><span class="ltag">${esc(Q.mode==='review'?SECBY[q.sec].name+' · ':'')}${esc(q.l)}</span></div>
+      ${img}<div class="qtext">${qt(q.q)}</div><div class="opts">${opts}</div>${fb}</div>
+    <div class="nav"><button class="btn light" ${Q.cur===0?'disabled style="opacity:.4"':''} onclick="go(${Q.cur-1})">→ السابق</button>
+      ${last? `<button class="btn" onclick="finish()">${Q.mode==='test'?'إنهاء الاختبار وعرض النتيجة':'إنهاء المراجعة'}</button>` : `<button class="btn" onclick="go(${Q.cur+1})">التالي ←</button>`}</div>`;
+}
+function go(i){ if(i<0||i>=Q.qs.length) return; Q.cur=i; if(Q.mode==='test'){ tstate(Q.tid).cur=i; save(); } renderQ(); }
+function pick(i){ if(Q.ans[Q.cur]!==undefined) return;
+  if(Q.mode==='test'){ const st0=mem.tests[Q.tid]; if(st0 && st0.done && st0.endAt){ toast(st0.timeUp?'انتهى الوقت، لا يمكن الإجابة':'الاختبار منتهٍ'); return; } if(expired(st0)){ expireCheck(Q.tid); toast('انتهى وقت الاختبار ⏱'); finish(true); return; } } Q.ans[Q.cur]=i; if(Q.mode==='test'){ const st=tstate(Q.tid); st.ans=Q.ans; if(Object.keys(st.ans).length===Q.qs.length) st.done=true; save(); } renderQ(); }
+function flagCur(){ toggleReview(Q.qs[Q.cur].id); renderQ(); }
+function masterCur(){ const id=Q.qs[Q.cur].id; const i=mem.review.indexOf(id); if(i>=0){mem.review.splice(i,1); save(); toast('أحسنت! حُذف السؤال من المراجعة');} renderQ(); }
+function finish(force){
+  const n=Q.qs.length; let a=0,c=0; const wrong=[];
+  Q.qs.forEach((q,i)=>{ if(Q.ans[i]!==undefined){a++; if(Q.ans[i]===q.a)c++; else wrong.push(i);} else if(Q.mode==='test'&&mem.tests[Q.tid].timeUp) wrong.push(i); });
+  if(a<n && !force && !(Q.mode==='test'&&mem.tests[Q.tid].done) && !confirm(`لم تجب عن ${n-a} سؤالاً. هل تريد عرض النتيجة الآن؟`)) return;
+  if(Q.mode==='test'){ const st=tstate(Q.tid); if(st.endAt){ st.done=true; } else st.done = st.done || a===n; save(); }
+  const tu = Q.mode==='test' && mem.tests[Q.tid].timeUp;
+  const pct=Math.round(c/n*100), col=pct>=80?'var(--ok)':pct>=50?'var(--warn)':'var(--bad)';
+  const msg=pct>=90?'ممتاز! أداء رائع 🌟':pct>=75?'جيد جداً، استمر 👏':pct>=50?'جيد، راجع الأخطاء وحاول مجدداً':'تحتاج إلى مراجعة هذه الدروس، لا تستسلم 💪';
+  let wl = wrong.map(i=>{ const q=Q.qs[i]; return `<div class="witem"><div class="q">${i+1}. ${esc(q.q)}</div><div class="a">إجابتك: ${Q.ans[i]===undefined?'لم تُجب':ob(q.o[Q.ans[i]])} · الصحيحة: <b style="color:var(--ok)">${ob(q.o[q.a])}</b></div>
+     <div class="btns"><button class="btn ghost sm" onclick="go(${i})">عرض طريقة الحل</button><button class="flagbtn ${inReview(q.id)?'on':''}" onclick="toggleReview('${q.id}');finishRefresh()">${inReview(q.id)?'📌 في المراجعة':'📌 أرسل إلى المراجعة'}</button></div></div>`; }).join('');
+  setTop(Q.title, Q.back);
+  app.innerHTML=`<div class="card res"><h2 style="margin:0">النتيجة</h2>${tu?`<div class="pill bad" style="background:var(--bad-soft);color:var(--bad);margin-top:6px">⏱ انتهى الوقت – الأسئلة غير المُجابة (${n-a}) حُسبت خاطئة</div>`:''}
+    <div class="ring" style="background:conic-gradient(${col} ${pct*3.6}deg,#e9ecf4 0)"><div>${c} من ${n}</div></div>
+    <div style="font-size:1.1rem;font-weight:700">${pct}% · ${msg}</div>
+    <div class="btns" style="justify-content:center;margin-top:12px">
+      ${wrong.length?`<button class="btn" onclick="sendAllWrong()">📌 أرسل كل الأخطاء (${wrong.length}) إلى المراجعة</button>`:''}
+      <button class="btn ghost" onclick="go(0)">مراجعة الإجابات</button>
+      ${Q.mode==='test'?`<button class="btn light" onclick="retake('${Q.tid}')">إعادة الاختبار</button>`:''}
+      <button class="btn light" onclick="Q.back()">رجوع</button></div>
+    ${wrong.length?`<div class="wlist"><h3>الأسئلة التي أخطأت فيها</h3>${wl}</div>`:''}</div>`;
+  Q._wrong=wrong;
+}
+function finishRefresh(){ finish(); }
+function sendAllWrong(){ let k=0; Q._wrong.forEach(i=>{ const id=Q.qs[i].id; if(!inReview(id)){mem.review.push(id);k++;} }); save(); toast(k?`أُرسل ${k} سؤالاً إلى المراجعة`:'كل الأخطاء موجودة في المراجعة مسبقاً'); finish(); }
+
+/* ---------- REVIEW ---------- */
+function review(){
+  setTop('المراجعة', home);
+  mem.review = mem.review.filter(id=>QBY[id]); save();
+  if(!mem.review.length){ app.innerHTML=`<div class="card empty"><div style="font-size:2.4rem">📭</div><h3>لا توجد أسئلة في المراجعة بعد</h3><p>عندما تخطئ في سؤال، اضغط «📌 أرسل إلى المراجعة» ليظهر هنا وتتدرب عليه لاحقاً.</p><button class="btn" onclick="home()">العودة للأقسام</button></div>`; return; }
+  const groups={}; mem.review.forEach(id=>{ const q=QBY[id]; (groups[q.sec]=groups[q.sec]||[]).push(q); });
+  let h=`<div class="toolbar"><b>${mem.review.length} سؤالاً في المراجعة</b><span class="sp"></span>
+     <button class="btn" onclick="practice()">ابدأ التدرّب على كل الأسئلة</button>
+     <button class="btn ghost" onclick="practice(true)">ترتيب عشوائي</button>
+     <button class="btn red sm" onclick="clearReview()">إفراغ المراجعة</button></div>`;
+  DATA.sections.forEach(s=>{ const g=groups[s.id]; if(!g) return;
+    h+=`<div class="card" style="margin-bottom:12px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><h3 style="margin:0;flex:1">${esc(s.name)} <span class="pill new">${g.length}</span></h3><button class="btn ghost sm" onclick="practice(false,'${s.id}')">تدرّب على هذا القسم</button></div>`;
+    g.forEach(q=>{ h+=`<div class="witem"><div class="q">${esc(q.q)}${(q.img||q.svg)?' 🖼️':''}</div><div class="a">${esc(q.l)}</div><div class="btns"><button class="btn red sm" onclick="toggleReview('${q.id}');review()">إزالة</button></div></div>`; });
+    h+='</div>'; });
+  app.innerHTML=h;
+}
+function clearReview(){ if(confirm('حذف جميع أسئلة المراجعة؟')){ mem.review=[]; save(); review(); } }
+function practice(shuffle, sid){
+  let ids=mem.review.slice(); if(sid) ids=ids.filter(id=>QBY[id].sec===sid);
+  let qs=ids.map(id=>QBY[id]); if(shuffle){ for(let i=qs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qs[i],qs[j]]=[qs[j],qs[i]];} }
+  Q={mode:'review',qs,ans:{},cur:0,title:'تدريب المراجعة'+(sid?' – '+SECBY[sid].name:''),back:review};
+  renderQ();
+}
+home(); save();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

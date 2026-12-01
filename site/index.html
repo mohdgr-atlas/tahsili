@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبارات التحصيلي – بنك مفتوح</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4b3fb5">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--muted:#6b7385;--line:#e3e7f0;--brand:#4b3fb5;--brand2:#6c5ce7}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:34px 18px 60px;text-align:center}
+.hero h1{margin:0;font-size:1.7rem}
+.hero p{margin:6px 0 0;opacity:.9}
+.wrap{max-width:980px;margin:-40px auto 0;padding:0 14px 50px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:inherit;display:block;transition:transform .12s,box-shadow .12s;box-shadow:0 2px 8px rgba(20,30,60,.06)}
+a.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(40,30,120,.14)}
+.ico{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:1.9rem;margin-bottom:10px}
+.card h2{margin:0;font-size:1.25rem}
+.sub{color:var(--muted);font-size:.88rem;min-height:1.5em}
+.bar{height:8px;background:#e9ecf4;border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;border-radius:99px}
+.meta{display:flex;justify-content:space-between;gap:8px;white-space:nowrap;font-size:.84rem;color:var(--muted);margin-top:6px}
+.soon{cursor:default;background:#fafbfd}.soon .ico,.soon h2,.soon .bar{opacity:.5}
+.tag{display:inline-block;font-size:.75rem;background:#eef0f5;color:#5b6375;padding:2px 10px;border-radius:99px}
+.note{background:#fff;border:1px dashed #cfd5e3;border-radius:14px;padding:12px 16px;margin-top:18px;color:var(--muted);font-size:.9rem}
+#installBtn{display:none;margin-top:14px;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;background:#fff;color:var(--brand);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>اختبارات التحصيلي</h1>
+  <p>اختر المادة وابدأ التدرّب · يُحفظ تقدّمك تلقائياً على جهازك</p>
+  <button id="installBtn">📲 ثبّت المنصة على جهازك</button>
+</div>
+<div class="wrap">
+  <div class="grid" id="grid"></div>
+  <div class="note" id="offNote">بعد فتح المنصة مرة واحدة مع الإنترنت، تعمل كاملة بدون إنترنت. لتثبيتها كتطبيق: على أندرويد اضغط زر «ثبّت المنصة» أو من قائمة المتصفح اختر «تثبيت التطبيق»، وعلى الآيفون افتحها في Safari ثم زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</div>
+</div>
+<script>
+// لإضافة مادة: غيّر ready إلى true بعد رفع ملفها
+// لإضافة مادة: أضف سطراً هنا، وأضف صفحتها في config.json و sw.js
+const SUBJECTS = [
+  {key:'physics', name:'الفيزياء', file:'physics', icon:'🧲', color:'#4b7bec', ready:true}
+];
+// Cloudflare يقبل الروابط بدون .html ، أما GitHub Pages والفتح من الجهاز فيحتاجان .html
+const EXT = (location.hostname.endsWith('github.io') || location.protocol === 'file:') ? '.html' : '';
+const g=document.getElementById('grid');
+SUBJECTS.forEach(s=>{
+  let sum=null; try{ sum=JSON.parse(localStorage.getItem('tahsili_'+s.key+'_sum')); }catch(e){}
+  const tot=sum?sum.tot:40, done=sum?sum.done:0, pct=sum&&sum.ans?Math.round(sum.cor/sum.ans*100):null;
+  const el=document.createElement(s.ready?'a':'div');
+  el.className='card'+(s.ready?'':' soon');
+  if(s.ready) el.href=s.file+EXT;
+  el.innerHTML=`<div class="ico" style="background:${s.color}1f">${s.icon}</div><h2>${s.name}</h2>
+    <div class="sub">${s.ready?(sum&&sum.ans?`أجبت عن ${sum.ans} سؤالاً${sum.rev?` · ${sum.rev} في المراجعة`:''}`:'لم تبدأ بعد'):'<span class="tag">قريباً</span>'}</div>
+    <div class="bar"><i style="width:${s.ready?done/tot*100:0}%;background:${s.color}"></i></div>
+    <div class="meta"><span>${s.ready?`${done} من ${tot} اختباراً مكتملاً`:''}</span><span>${pct!==null?pct+'% صحيحة':''}</span></div>`;
+  g.appendChild(el);
+});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+let deferred; const ib=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferred=e; ib.style.display='inline-block'; });
+ib.onclick=async()=>{ if(!deferred) return; deferred.prompt(); await deferred.userChoice; deferred=null; ib.style.display='none'; };
+window.addEventListener('pageshow',e=>{ if(e.persisted) location.reload(); });
+</script>
+<p style="text-align:center;color:#8a90a2;font-size:.8rem;margin:24px 12px">بنك أسئلة مفتوح بصياغة أصلية · المحتوى متاح برخصة CC BY 4.0</p>
+</body>
+</html>
